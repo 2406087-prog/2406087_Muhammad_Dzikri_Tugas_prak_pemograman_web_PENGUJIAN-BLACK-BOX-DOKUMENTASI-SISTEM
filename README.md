@@ -4,7 +4,7 @@ Aplikasi web full-stack modern bertema pasar Indonesia untuk memantau **harga po
 
 ## 1. Fitur Utama Aplikasi
 
-- **Halaman Login & Registrasi dengan latar ilustrasi anime orisinal.** Karakter anime dan suasana pasar gambar khusus untuk proyek ini.
+- **Halaman Login & Registrasi dengan latar foto asli Marc Márquez.** Foto pembalap MotoGP Marc Márquez di Grand Prix Spanyol 2026 diambil dari Wikimedia Commons (lisensi CC BY-SA 4.0).
 - **Registrasi akun pengguna** dengan validasi lengkap: field wajib, panjang password minimal 6 karakter, format username, dan username unik.
 - **Autentikasi aman:** password di-hash dengan **bcrypt**, sesi disimpan pada **cookie HTTP-only** (`SameSite=Lax`), dan logout menghapus sesi.
 - **Proteksi rute (`src/proxy.ts`):** halaman `/dashboard` hanya untuk pengguna yang sudah login. Pengguna yang sudah login otomatis dialihkan dari `/login` dan `/register` ke `/dashboard`.
@@ -15,7 +15,7 @@ Aplikasi web full-stack modern bertema pasar Indonesia untuk memantau **harga po
   - Tepung Terigu (per kg, kisaran Rp 11.000 – Rp 14.000)
 - **Harga naik-turun otomatis setiap 40 detik** mengikuti simulasi pasar, dilengkapi indikator naik/turun, persentase perubahan, harga sebelumnya, progress bar kisaran pasar, dan hitung mundur pembaruan berikutnya.
 - **Integrasi data harga ke dashboard melalui API** `GET /api/prices` (harga deterministik per jendela 40 detik sehingga server, API, dan dashboard selalu sinkron).
-- **Kalkulator harga 4 barang:** masukkan jumlah (kg/liter, bisa desimal 0,5), lihat subtotal tiap barang, total barang, dan **total belanja**; tersedia tombol `+`, `−`, dan **Reset**. Total otomatis menyesuaikan saat harga pasar berubah.
+- **Kalkulator harga 4 barang:** masukkan jumlah (kg/liter, bisa desimal 0,25), lihat subtotal tiap barang, total barang, dan **total belanja**; tersedia tombol cepat **+ ¼** dan **+ ½** yang menghitung 1/4 atau 1/2 satuan sesuai harga pasar terkini, tombol `+`, `−`, dan **Reset**. Total otomatis menyesuaikan saat harga pasar berubah.
 - **Desain responsif** berbasis Tailwind CSS untuk desktop dan ponsel.
 - **Penanganan kegagalan database:** aplikasi tidak crash dan menampilkan pesan informatif bila MySQL tidak aktif.
 
@@ -52,7 +52,7 @@ Aplikasi web full-stack modern bertema pasar Indonesia untuk memantau **harga po
 │   ├── schema.prisma            # Skema Prisma (model User)
 │   └── seed.mjs                 # Seed akun demo m.dzikri
 ├── public/
-│   └── images/anime-market.jpg  # Ilustrasi anime orisinal latar login
+│   └── images/marc-marquez.jpg  # Foto Marc Márquez latar login (CC BY-SA 4.0)
 ├── src/
 │   ├── actions/auth.ts          # Server Actions: register, login, logout
 │   ├── app/
@@ -64,7 +64,7 @@ Aplikasi web full-stack modern bertema pasar Indonesia untuk memantau **harga po
 │   │   ├── globals.css          # Tailwind CSS & animasi
 │   │   └── page.tsx             # Redirect "/" ke /login atau /dashboard
 │   ├── components/
-│   │   ├── AuthLayout.tsx       # Layout latar anime untuk login/daftar
+│   │   ├── AuthLayout.tsx       # Layout latar foto Marc Márquez untuk login/daftar
 │   │   ├── LoginForm.tsx        # Form login
 │   │   ├── RegisterForm.tsx     # Form registrasi
 │   │   └── MarketDashboard.tsx  # Dashboard harga + kalkulator
@@ -75,7 +75,7 @@ Aplikasi web full-stack modern bertema pasar Indonesia untuk memantau **harga po
 │   │   └── session.ts           # Baca/tulis cookie sesi
 │   └── proxy.ts                 # Proteksi rute /dashboard, /login, /register
 ├── .env.example                 # Contoh variabel lingkungan
-├── TESTING.md                   # Laporan Black-Box Testing (18 test case)
+├── TESTING.md                   # Laporan Black-Box Testing (19 test case)
 ├── USER_MANUAL.md               # Panduan pengguna & batasan sistem
 └── README.md
 ```
@@ -235,10 +235,10 @@ APP_NAME="Dzikri Market"
 
 ## 9. Dokumentasi Lain
 
-- [`TESTING.md`](TESTING.md) — Laporan Black-Box Testing (18 skenario: positif & negatif) beserta hasil aktual.
+- [`TESTING.md`](TESTING.md) — Laporan Black-Box Testing (19 skenario: positif & negatif) beserta hasil aktual.
 - [`USER_MANUAL.md`](USER_MANUAL.md) — Panduan pengguna langkah demi langkah beserta tangkapan layar dan batasan sistem.
 - [`database/dzikri_market.sql`](database/dzikri_market.sql) — Skema SQL impor manual.
 
-## 10. Catatan Ilustrasi
+## 10. Catatan Foto Latar
 
-Ilustrasi karakter anime pada latar halaman login/daftar (`public/images/anime-market.jpg`) adalah karya orisinal yang dibuat khusus untuk proyek Dzikri Market dan bukan aset berlisensi pihak ketiga.
+Foto latar halaman login/daftar (`public/images/marc-marquez.jpg`) adalah foto asli pembalap MotoGP **Marc Márquez** di pit lane Grand Prix Spanyol 2026, karya **Denkmit (Simon Patterson)** dari [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marc_Marquez_at_the_2026_Spanish_Grand_Prix_(cropped).jpg), berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Kredit tercantum di bagian bawah halaman login dan daftar.

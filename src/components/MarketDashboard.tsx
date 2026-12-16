@@ -98,7 +98,14 @@ export default function MarketDashboard({
 
   function adjustQuantity(id: CommodityId, delta: number) {
     setQty((prev) => {
-      const next = Math.max(0, Math.round((parseQty(prev[id]) + delta) * 2) / 2);
+      const next = Math.max(0, Math.round((parseQty(prev[id]) + delta) * 4) / 4);
+      return { ...prev, [id]: next === 0 ? "" : String(next) };
+    });
+  }
+
+  function addFraction(id: CommodityId, fraction: number) {
+    setQty((prev) => {
+      const next = Math.max(0, Math.round((parseQty(prev[id]) + fraction) * 4) / 4);
       return { ...prev, [id]: next === 0 ? "" : String(next) };
     });
   }
@@ -319,8 +326,9 @@ export default function MarketDashboard({
                 Kalkulator Harga Sembako
               </h2>
               <p className="text-sm text-slate-400">
-                Masukkan jumlah beras, minyak, endog, dan terigu. Subtotal tiap
-                barang dan total belanja dihitung otomatis.
+                Masukkan jumlah beras, minyak, endog, dan terigu, atau pakai
+                tombol cepat ¼ dan ½ sesuai harga pasar. Subtotal tiap barang
+                dan total belanja dihitung otomatis.
               </p>
             </div>
             <button
@@ -354,10 +362,18 @@ export default function MarketDashboard({
                       >
                         {formatRupiah(item.price)} / {item.unit}
                       </p>
+                      <p
+                        data-testid={`fraction-prices-${item.id}`}
+                        className="mt-0.5 text-[11px] text-slate-500"
+                      >
+                        ¼ {item.unit} = {formatRupiah(Math.round(item.price * 0.25))} · ½{" "}
+                        {item.unit} = {formatRupiah(Math.round(item.price * 0.5))}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-col items-start gap-1.5 sm:items-center">
+                    <div className="flex items-center gap-1">
                     <button
                       type="button"
                       aria-label={`Kurangi ${item.shortName}`}
@@ -371,7 +387,7 @@ export default function MarketDashboard({
                       type="number"
                       min="0"
                       max="999"
-                      step="0.5"
+                      step="0.25"
                       inputMode="decimal"
                       value={qty[item.id]}
                       onChange={(event) =>
@@ -394,6 +410,28 @@ export default function MarketDashboard({
                     <span className="ml-1 text-xs text-slate-400">
                       {item.unit}
                     </span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => addFraction(item.id, 0.25)}
+                        data-testid={`add-quarter-${item.id}`}
+                        aria-label={`Tambah 1/4 ${item.unit} ${item.shortName}`}
+                        className="cursor-pointer rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
+                      >
+                        + ¼ {item.unit}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addFraction(item.id, 0.5)}
+                        data-testid={`add-half-${item.id}`}
+                        aria-label={`Tambah 1/2 ${item.unit} ${item.shortName}`}
+                        className="cursor-pointer rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
+                      >
+                        + ½ {item.unit}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="text-left sm:text-right">

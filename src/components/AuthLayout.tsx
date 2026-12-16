@@ -10,10 +10,13 @@ const HIGHLIGHTS = [
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main className="relative min-h-screen overflow-hidden bg-slate-950">
-      {/* Latar belakang ilustrasi karakter anime orisinal */}
+      {/* Latar belakang foto asli Marc Marquez (GP Spanyol 2026, Wikimedia Commons) */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/anime-market.jpg')" }}
+        className="absolute inset-0 bg-cover"
+        style={{
+          backgroundImage: "url('/images/marc-marquez.jpg')",
+          backgroundPosition: "center 28%",
+        }}
         aria-hidden="true"
       />
       <div
@@ -65,8 +68,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </div>
 
       <p className="absolute bottom-3 left-0 right-0 z-10 text-center text-[11px] text-white/55">
-        Dzikri Market · Praktikum Pemrograman Web · Ilustrasi karakter anime
-        orisinal oleh pembuat aplikasi
+        Dzikri Market · Praktikum Pemrograman Web · Foto latar: Marc Márquez, GP
+        Spanyol 2026 · Denkmit / Wikimedia Commons (CC BY-SA 4.0)
       </p>
     </main>
   );

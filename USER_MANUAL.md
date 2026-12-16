@@ -15,7 +15,7 @@ Dzikri Market adalah aplikasi web untuk memantau harga pasar **beras, minyak gor
 ![Tampilan halaman login](docs/screenshots/login.png)
 
 1. Buka alamat aplikasi, misalnya `http://localhost:3000` atau URL Vercel. Halaman awal otomatis membuka `/login`.
-2. Latar halaman menampilkan ilustrasi karakter anime orisinal dengan suasana pasar sembako.
+2. Latar halaman menampilkan foto asli pembalap MotoGP Marc Márquez (Grand Prix Spanyol 2026, sumber Wikimedia Commons, CC BY-SA 4.0).
 3. Isi kolom **Username** dan **Password**.
 4. Klik tombol **Masuk ke Dashboard**.
 5. Jika username/password salah, akan muncul pesan merah di atas form (misalnya "Password yang Anda masukkan salah!").
@@ -84,7 +84,8 @@ Setiap kartu menampilkan:
 ![Kalkulator harga dengan contoh perhitungan](docs/screenshots/dashboard-calculator.png)
 
 1. Pada tiap baris barang, masukkan **jumlah** (kg/liter) dengan salah satu cara:
-   - Ketik langsung di kolom angka (boleh desimal, misalnya `0.5`), atau
+   - Ketik langsung di kolom angka (boleh desimal, misalnya `0.25` atau `0.5`), atau
+   - Klik tombol cepat **+ ¼ kg** untuk menambah 1/4 satuan, atau **+ ½ kg** untuk menambah 1/2 satuan (untuk minyak goreng tombolnya **+ ¼ liter** dan **+ ½ liter**). Harga 1/4 dan 1/2 satuan selalu mengikuti harga pasar terkini dan tampil di bawah harga satuan, misalnya `¼ kg = Rp 4.075 · ½ kg = Rp 8.150`, atau
    - Klik tombol **+** untuk menambah 1, atau **−** untuk mengurangi 1.
 2. **Subtotal** tiap barang langsung dihitung: `jumlah × harga per satuan`.
 3. Panel **Ringkasan Belanja** di sebelah kanan menampilkan:
@@ -98,11 +99,13 @@ Setiap kartu menampilkan:
 
 | Barang | Jumlah | Harga satuan | Subtotal |
 |---|---|---|---|
-| Beras Premium | 2 kg | Rp 16.000 | Rp 32.000 |
-| Minyak Goreng | 1 liter | Rp 18.300 | Rp 18.300 |
-| Telur Ayam (Endog) | 0,5 kg | Rp 31.100 | Rp 15.550 |
-| Tepung Terigu | 3 kg | Rp 11.600 | Rp 34.800 |
-| **Total** | **6,5 item** | — | **Rp 100.650** |
+| Beras Premium | 2 kg | Rp 16.300 | Rp 32.600 |
+| Minyak Goreng | 1 liter | Rp 17.300 | Rp 17.300 |
+| Telur Ayam (Endog) | 0,5 kg (klik **+ ½ kg**) | Rp 29.200 | Rp 14.600 |
+| Tepung Terigu | 3 kg | Rp 12.200 | Rp 36.600 |
+| **Total** | **6,5 item** | — | **Rp 101.100** |
+
+> Harga pada tabel mengikuti tangkapan layar saat pengujian; harga sebenarnya berubah setiap 40 detik.
 
 ### e. Tampilan Ponsel
 

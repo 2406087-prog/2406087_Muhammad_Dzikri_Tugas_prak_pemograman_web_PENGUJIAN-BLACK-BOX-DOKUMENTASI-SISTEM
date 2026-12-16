@@ -22,5 +22,8 @@ export function formatWaktu(iso: string): string {
 }
 
 export function formatQuantity(value: number): string {
-  return Number.isInteger(value) ? String(value) : value.toFixed(1).replace(".", ",");
+  const rounded = Math.round(value * 100) / 100;
+  return Number.isInteger(rounded)
+    ? String(rounded)
+    : rounded.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
 }

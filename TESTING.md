@@ -22,12 +22,12 @@
 
 **Cakupan fitur yang diuji:**
 
-1. Tampilan halaman login dengan latar ilustrasi anime orisinal.
+1. Tampilan halaman login dengan latar foto asli Marc Márquez (Grand Prix Spanyol 2026, Wikimedia Commons).
 2. Registrasi akun (validasi positif dan negatif, enkripsi bcrypt, penyimpanan MySQL).
 3. Login (akun valid, password salah, username tidak terdaftar, cookie HTTP-only).
 4. Proteksi rute dengan `src/proxy.ts` (akses `/dashboard` tanpa login, pengalihan pengguna yang sudah login).
 5. Dashboard: 4 komoditas (beras, minyak goreng, endog, terigu), integrasi harga dengan API, pembaruan otomatis tiap 40 detik.
-6. Kalkulator harga 4 barang: subtotal per barang, total belanja, tombol tambah/kurang, Reset.
+6. Kalkulator harga 4 barang: subtotal per barang, total belanja, tombol cepat ¼ dan ½ sesuai harga pasar, tombol tambah/kurang, Reset.
 7. Navigasi: login → dashboard, logout → login, perlindungan ulang halaman dashboard.
 8. Responsivitas antarmuka di layar ponsel.
 9. Penanganan kegagalan koneksi database MySQL.
@@ -38,7 +38,7 @@
 
 | ID | Fitur Diuji | Skenario & Data Uji | Hasil Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|---|
-| TC-01 | Tampilan Halaman Login | Membuka `http://localhost:3000/login` di browser. | Halaman login tampil dengan latar ilustrasi anime orisinal, form Username & Password, tombol "Masuk ke Dashboard", dan tautan "Daftar Akun Baru". | Halaman `/login` tampil. Form username, password, dan tautan daftar ditemukan. Latar memuat `images/anime-market.jpg`. Judul tab: "Dzikri Market - Harga Pasar Sembako & Kalkulator Belanja". | PASS |
+| TC-01 | Tampilan Halaman Login | Membuka `http://localhost:3000/login` di browser. | Halaman login tampil dengan latar foto asli Marc Márquez, form Username & Password, tombol "Masuk ke Dashboard", dan tautan "Daftar Akun Baru". | Halaman `/login` tampil. Form username, password, dan tautan daftar ditemukan. Latar memuat `images/marc-marquez.jpg` (foto Marc Márquez di GP Spanyol 2026, Wikimedia Commons, CC BY-SA 4.0; kredit tampil di bawah halaman). Judul tab: "Dzikri Market - Harga Pasar Sembako & Kalkulator Belanja". | PASS |
 | TC-02 | Registrasi Akun Valid | Buka `/register`, isi Nama Lengkap "Budi Santoso", Username `budi23098`, Password `rahasia123`, klik "Daftar Sekarang". | Akun tersimpan di tabel `User` MySQL dengan password ter-hash bcrypt, lalu pengguna dialihkan ke `/login`. | Pengguna dialihkan ke `/login`. Query MySQL: `budi23098`, hash berawalan `$2b$`, role `Pembeli`. | PASS |
 | TC-03 | Validasi Input Kosong (Client-Side) | Membuka `/login`, langsung menekan tombol "Masuk ke Dashboard" tanpa mengisi username dan password. | Browser menolak pengiriman form dan menandai kedua kolom wajib sebagai tidak valid; tidak ada sesi yang dibuat. | Tetap di `/login`, `input:invalid` berjumlah 2, tidak ada pesan error server, tidak ada redirect. | PASS |
 | TC-04 | Registrasi Password Lemah | Buka `/register`, isi Nama "User Pendek", Username `pendek23098`, Password `123` (kurang dari 6 karakter), klik daftar. | Sistem menolak dan menampilkan pesan "Password minimal 6 karakter!"; data tidak masuk database. | Pesan merah "Password minimal 6 karakter!" tampil. Tetap di `/register`. Jumlah baris `pendek23098` di database = 0. | PASS |
@@ -56,6 +56,7 @@
 | TC-16 | Responsivitas Antarmuka Ponsel | Atur viewport ke 390×844 (mode ponsel), muat ulang `/dashboard`. | Tampilan menyesuaikan layar ponsel, 4 kartu harga dan 4 input kalkulator tetap tampil, tidak ada scroll horizontal. | `scrollWidth = 390`, `clientWidth = 390`, 4 kartu harga, 4 input kalkulator. Tangkapan layar: `docs/screenshots/dashboard-mobile.png`. | PASS |
 | TC-17 | Logout | Saat login di `/dashboard`, klik tombol "Keluar", lalu akses `/dashboard` lagi. | Sesi dihapus, pengguna dialihkan ke `/login`, dan `/dashboard` kembali terproteksi. | Dialihkan ke `/login`; cookie `dzikri_market_session` tidak tersisa; akses ulang `/dashboard` diarahkan ke `/login`. | PASS |
 | TC-18 | Kegagalan Koneksi Database | Hentikan layanan MySQL Laragon (`mysqladmin shutdown`), lalu di `/login` isi `m.dzikri` / `dzikri23` dan klik masuk. Setelah itu aktifkan MySQL kembali dan coba login lagi. | Aplikasi tidak crash, form tetap tampil, dan muncul pesan error koneksi yang informatif. Setelah MySQL aktif kembali, login berjalan normal. | Pesan merah "Gagal terhubung ke database. Periksa pengaturan DATABASE_URL." tampil di `/login`; form dan halaman tetap hidup. Setelah MySQL dijalankan kembali, login berhasil dan dialihkan ke `/dashboard`. | PASS |
+| TC-19 | Tombol Cepat ¼ dan ½ kg di Kalkulator | Login di `/dashboard`, saat harga beras Rp 16.300 (tertera `¼ kg = Rp 4.075 · ½ kg = Rp 8.150`), klik **+ ¼ kg** beras lalu **+ ½ kg** beras, lalu klik **Reset**. | Jumlah beras menjadi 0,25 kg dengan subtotal Rp 4.075; setelah ditambah ½ menjadi 0,75 kg dengan subtotal Rp 12.225; total barang 0,75 item; ringkasan menampilkan `Beras 0,75 kg × Rp 16.300`; Reset mengembalikan jumlah kosong dan total Rp 0. Nilai mengikuti harga pasar terkini. | Jumlah `0.25`, subtotal `Rp 4.075`; setelah klik ½: jumlah `0.75`, subtotal `Rp 12.225`, ringkasan `Beras 0,75 kg × Rp 16.300 Rp 12.225`, total `0,75 item`, total belanja `Rp 12.225`. Reset: input kosong, total `Rp 0`. Tangkapan layar: `docs/screenshots/dashboard-calculator.png`. | PASS |
 
 ---
 
@@ -63,12 +64,12 @@
 
 | Keterangan | Jumlah |
 |---|---|
-| Total skenario pengujian | 18 |
-| Lulus (PASS) | 18 |
+| Total skenario pengujian | 19 |
+| Lulus (PASS) | 19 |
 | Gagal (FAIL) | 0 |
 | Persentase kelulusan | 100% |
 
-Semua skenario **positif** (TC-01, TC-02, TC-09, TC-11, TC-12, TC-13, TC-14, TC-15, TC-16, TC-17) dan skenario **negatif** (TC-03, TC-04, TC-05, TC-06, TC-07, TC-08, TC-10, TC-18) berstatus **PASS**.
+Semua skenario **positif** (TC-01, TC-02, TC-09, TC-11, TC-12, TC-13, TC-14, TC-15, TC-16, TC-17, TC-19) dan skenario **negatif** (TC-03, TC-04, TC-05, TC-06, TC-07, TC-08, TC-10, TC-18) berstatus **PASS**.
 
 ---
 
@@ -78,6 +79,7 @@ Semua skenario **positif** (TC-01, TC-02, TC-09, TC-11, TC-12, TC-13, TC-14, TC-
    Ketika `proxy.ts` diletakkan di direktori akar proyek, Next.js 16.4 tidak mendaftarkannya sebagai Proxy karena halaman `app` berada di dalam folder `src/`. Akibatnya, pengguna yang sudah login masih bisa membuka `/login` dan `/register`.  
    **Perbaikan:** berkas dipindahkan ke `src/proxy.ts` (sejajar dengan `src/app`), lalu build ulang. Build output menampilkan `ƒ Proxy (Middleware)` dan seluruh pengujian dijalankan ulang dengan hasil **18/18 PASS**.
 2. **Validasi ganda (client dan server).** Form tetap memakai atribut HTML `required`, sedangkan validasi server (trim, panjang password, format username, duplikasi) diuji dengan data yang lolos validasi browser (spasi dan password pendek). Keduanya bekerja sesuai harapan.
+3. **Pembaruan latar login dan tombol ¼/½ kg.** Latar login/daftar diganti dari ilustrasi anime menjadi foto asli Marc Márquez (`public/images/marc-marquez.jpg`), dan kalkulator mendapat tombol cepat **+ ¼** dan **+ ½** satuan. Setelah perubahan, TC-01 dan TC-19 diuji ulang di browser (Chrome headless, 1440×900) dan keduanya **PASS**; tangkapan layar `login.png`, `register.png`, `dashboard-calculator.png` diperbarui.
 
 ---
 
