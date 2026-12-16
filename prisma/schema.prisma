@@ -1,0 +1,20 @@
+// Skema database Dzikri Market
+// Basis data: MySQL (Laragon) melalui Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  username  String   @unique
+  password  String
+  role      String   @default("Pembeli")
+  createdAt DateTime @default(now())
+}
